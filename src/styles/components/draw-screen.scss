@@ -1,0 +1,144 @@
+#screen-draw,
+#screen-reading {
+  gap: 0;
+  padding-top: 30px;
+}
+
+.draw-header,
+.reading-header {
+  text-align: center;
+  margin-bottom: 28px;
+  width: 100%;
+}
+
+.draw-title {
+  font-family: "Cinzel", serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.draw-intention {
+  font-size: 0.95rem;
+  color: rgba(220, 210, 255, 0.9);
+  font-style: italic;
+  margin-bottom: 12px;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+
+.draw-progress-bar {
+  width: 180px;
+  height: 2px;
+  background: var(--border);
+  border-radius: 1px;
+  margin: 0 auto 10px;
+  overflow: hidden;
+}
+
+.draw-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--gold));
+  border-radius: 1px;
+  transition: width 0.5s ease;
+}
+
+.draw-instruction,
+.reading-subtitle {
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.deck-area {
+  width: 200px;
+  height: 200px;
+  position: relative;
+  margin: 20px auto 30px;
+  cursor: pointer;
+  background: transparent;
+}
+
+.deck-area.disabled {
+  cursor: default;
+}
+
+.deck-card {
+  position: absolute;
+  width: 100px;
+  height: 160px;
+  border-radius: 8px;
+  border: 1px solid var(--border2);
+  top: 20px;
+  left: 50px;
+  transform-origin: center bottom;
+  transition: transform 0.3s ease;
+  background: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.deck-card-button {
+  padding: 0;
+  appearance: none;
+  cursor: pointer;
+}
+
+.deck-card-button:disabled {
+  cursor: default;
+}
+
+.deck-card-inner {
+  width: 88px;
+  height: 148px;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image:
+    url("./assets/back-of-card-light.png"),
+    linear-gradient(180deg, rgba(201, 168, 76, 0.18), rgba(20, 18, 40, 0.95));
+  background-size:
+    cover,
+    100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.deck-area.empty {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+@keyframes shuffle-dance {
+  0% {
+    transform: translateX(0) rotate(0);
+  }
+
+  25% {
+    transform: translateX(-18px) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateX(18px) rotate(8deg);
+  }
+
+  75% {
+    transform: translateX(-10px) rotate(-4deg);
+  }
+
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+}
+
+.shuffling .deck-card {
+  animation: shuffle-dance 0.6s ease;
+}

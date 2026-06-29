@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Arcana crystal ball favicon">
+  <defs>
+    <linearGradient id="orb" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f4ecff" />
+      <stop offset="45%" stop-color="#c9a8ff" />
+      <stop offset="100%" stop-color="#7f5cff" />
+    </linearGradient>
+    <linearGradient id="base" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#e8c96b" />
+      <stop offset="100%" stop-color="#9b6a1f" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0a0812" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 16l2 4 4 2-4 2-2 4-2-4-4-2 4-2 2-4Z" fill="#e8c96b" stroke="#e8c96b" stroke-width="1.5" />
+    <path d="M50 12l1.5 3 3 1.5-3 1.5L50 21l-1.5-3-3-1.5 3-1.5L50 12Z" fill="#b4a8ff" stroke="#b4a8ff" stroke-width="1.25" />
+    <path d="M22 50h20" stroke="#6f5a2f" stroke-width="3.5" />
+    <path d="M18 56h28" stroke="#3c3048" stroke-width="4.5" />
+    <path d="M24 44c0 4.4 3.6 8 8 8s8-3.6 8-8" stroke="url(#base)" stroke-width="6" />
+    <circle cx="32" cy="30" r="16" fill="url(#orb)" stroke="#e8e2ff" stroke-width="1.5" />
+    <path d="M24 24c2.3-4.2 6.9-6.8 11.8-6.8" stroke="#fff8ff" stroke-opacity=".8" stroke-width="2.5" />
+    <circle cx="26" cy="25" r="2.5" fill="#fff8ff" fill-opacity=".85" stroke="none" />
+  </g>
+</svg>

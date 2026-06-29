@@ -1,0 +1,177 @@
+.library-header {
+  width: 100%;
+  max-width: 980px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.library-title {
+  font-family: "Cinzel", serif;
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  margin-bottom: 6px;
+}
+
+.library-subtitle {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.96rem;
+}
+
+.library-back-btn {
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 24px;
+}
+
+.library-section {
+  width: 100%;
+  max-width: 980px;
+  margin-bottom: 20px;
+}
+
+.library-section-title {
+  font-family: "Cinzel", serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.library-card-tile {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(20, 18, 40, 0.86);
+  overflow: hidden;
+  transition:
+    border-color 0.25s,
+    transform 0.25s,
+    background 0.25s;
+}
+
+.library-card-tile:hover {
+  border-color: var(--border2);
+  transform: translateY(-1px);
+}
+
+.library-card-tile.is-expanded {
+  border-color: var(--gold);
+  background: rgba(20, 18, 40, 0.95);
+}
+
+.library-card-face-button {
+  width: 100%;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+}
+
+.library-card-face-button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.library-card-flip {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s ease;
+  min-height: 120px;
+}
+
+.library-card-tile.is-expanded .library-card-flip {
+  transform: rotateY(180deg);
+}
+
+.library-card-face {
+  padding: 12px 10px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  backface-visibility: hidden;
+}
+
+.library-card-face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  justify-content: center;
+  gap: 6px;
+  background:
+    linear-gradient(180deg, rgba(201, 168, 76, 0.12), rgba(20, 18, 40, 0.95)),
+    rgba(20, 18, 40, 0.95);
+}
+
+.library-card-back-title {
+  font-family: "Cinzel", serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  font-size: 0.66rem;
+}
+
+.library-card-back-hint {
+  font-size: 0.68rem;
+  color: rgba(220, 210, 255, 0.8);
+  font-style: italic;
+}
+
+.library-card-emoji {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.library-card-name {
+  font-family: "Cinzel", serif;
+  font-size: 0.76rem;
+  color: var(--text);
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.library-card-meta {
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.library-card-description-shell {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.35s ease,
+    opacity 0.3s ease;
+}
+
+.library-card-tile.is-expanded .library-card-description-shell {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.library-card-description {
+  overflow: hidden;
+  border-top: 1px solid rgba(180, 160, 255, 0.2);
+  padding: 0 10px;
+}
+
+.library-card-description p {
+  margin: 10px 0 12px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: rgba(220, 210, 255, 0.82);
+  font-style: italic;
+}

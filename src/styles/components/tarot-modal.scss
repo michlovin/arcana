@@ -1,0 +1,167 @@
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(10, 8, 18, 0.85);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  background: var(--deep);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 28px 24px;
+  max-width: 400px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-art {
+  font-size: 4rem;
+  text-align: center;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.modal-spread-art {
+  font-size: 2.5rem;
+  letter-spacing: 0.18em;
+  color: var(--gold2);
+}
+
+.modal-name {
+  font-family: "Cinzel", serif;
+  font-size: 1.3rem;
+  text-align: center;
+  color: var(--gold2);
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+}
+
+.modal-orientation {
+  text-align: center;
+  font-style: italic;
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+}
+
+.modal-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.kw {
+  background: rgba(139, 124, 248, 0.12);
+  border: 1px solid rgba(139, 124, 248, 0.25);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  color: var(--purple2);
+  font-family: "Cinzel", serif;
+  letter-spacing: 0.08em;
+}
+
+.modal-section-title {
+  font-family: "Cinzel", serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.modal-meaning {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--text);
+  font-weight: 300;
+  margin-bottom: 18px;
+}
+
+.modal-spread-subtitle {
+  color: var(--muted);
+}
+
+.modal-layout-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  background: rgba(201, 168, 76, 0.12);
+  color: var(--gold2);
+  font-family: "Cinzel", serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.modal-guide-block {
+  margin-bottom: 18px;
+}
+
+.modal-guide-list,
+.modal-position-list {
+  margin: 0;
+  padding-left: 18px;
+  color: rgba(220, 210, 255, 0.82);
+  line-height: 1.7;
+}
+
+.modal-guide-list li,
+.modal-position-list li {
+  margin-bottom: 8px;
+}
+
+.modal-position-list strong {
+  color: var(--gold2);
+  font-weight: 400;
+}
+
+.modal-pos-label {
+  font-family: "Cinzel", serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+  text-transform: uppercase;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-bottom: 8px;
+}
+
+.modal-pos-reading {
+  font-size: 0.96rem;
+  line-height: 1.78;
+  color: rgba(220, 210, 255, 0.85);
+  font-style: italic;
+  font-weight: 300;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: none;
+  color: var(--dim);
+  font-size: 1.4rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: var(--text);
+}

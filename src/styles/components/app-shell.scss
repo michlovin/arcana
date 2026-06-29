@@ -1,0 +1,58 @@
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      ellipse at 20% 10%,
+      rgba(139, 124, 248, 0.12) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 90%,
+      rgba(212, 105, 138, 0.08) 0%,
+      transparent 50%
+    ),
+    var(--void);
+}
+
+#stars canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+
+#app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+.screen {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.screen.active {
+  display: flex;
+}
+
+#screen-menu {
+  justify-content: center;
+}
+
+#screen-cards {
+  align-items: center;
+  padding-top: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

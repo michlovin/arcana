@@ -1,0 +1,42 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap");
+@import "./styles/components/app-shell";
+@import "./styles/components/ui-buttons";
+@import "./styles/components/spread-selection";
+@import "./styles/components/card-library";
+@import "./styles/components/draw-screen";
+@import "./styles/components/spread-layouts";
+@import "./styles/components/reading-screen";
+@import "./styles/components/tarot-modal";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --void: #0a0812;
+  --deep: #100e1e;
+  --card-bg: #141228;
+  --border: rgba(180, 160, 255, 0.18);
+  --border2: rgba(180, 160, 255, 0.35);
+  --gold: #c9a84c;
+  --gold2: #e8c96b;
+  --purple: #8b7cf8;
+  --purple2: #b4a8ff;
+  --rose: #d4698a;
+  --teal: #4ecdc4;
+  --text: #e8e2ff;
+  --muted: rgba(220, 210, 255, 0.5);
+  --dim: rgba(220, 210, 255, 0.25);
+  --radius: 12px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}

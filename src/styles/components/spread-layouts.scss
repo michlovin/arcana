@@ -1,0 +1,315 @@
+.positions-row {
+  --draw-slot-width: 76px;
+  --draw-slot-height: 118px;
+  --draw-mini-width: 68px;
+  --draw-mini-height: 108px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.positions-row > * {
+  margin: 0 auto;
+}
+
+.positions-row-large {
+  --draw-slot-width: 92px;
+  --draw-slot-height: 144px;
+  --draw-mini-width: 84px;
+  --draw-mini-height: 132px;
+  max-width: 980px;
+}
+
+.three-card-row,
+.simple-spread-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.simple-spread-row-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 460px;
+}
+
+.simple-spread-row-7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  max-width: 760px;
+}
+
+.celtic-layout {
+  display: grid;
+  grid-template-columns: repeat(4, var(--draw-slot-width));
+  gap: 8px;
+  justify-content: center;
+}
+
+.decision-layout {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.decision-column,
+.decision-center,
+.relationship-bottom-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.relationship-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.relationship-layout > .pos-slot:first-child,
+.relationship-layout > .pos-slot:nth-child(2),
+.relationship-layout > .pos-slot:nth-child(3) {
+  display: inline-flex;
+}
+
+.relationship-layout {
+  width: 100%;
+}
+
+.relationship-layout::before {
+  content: "";
+  display: block;
+}
+
+.relationship-layout {
+  max-width: 380px;
+}
+
+.relationship-layout > .pos-slot:nth-child(-n + 3) {
+  margin: 0 6px;
+}
+
+.relationship-layout {
+  display: grid;
+  grid-template-columns: repeat(3, var(--draw-slot-width));
+  justify-content: center;
+}
+
+.relationship-bottom-row {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.horseshoe-layout {
+  display: grid;
+  grid-template-columns: repeat(7, var(--draw-slot-width));
+  gap: 8px;
+  justify-content: center;
+  align-items: end;
+}
+
+.year-wheel-layout {
+  display: grid;
+  grid-template-columns: repeat(5, var(--draw-slot-width));
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+
+.year-wheel-filler {
+  width: var(--draw-slot-width);
+  height: var(--draw-slot-height);
+}
+
+.pos-slot-center {
+  border-style: solid;
+  border-color: var(--gold);
+  box-shadow: 0 0 18px rgba(201, 168, 76, 0.18);
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(201, 168, 76, 0.14),
+      transparent 70%
+    ),
+    rgba(20, 18, 40, 0.84);
+}
+
+.horseshoe-filler {
+  height: 80px;
+}
+
+.slot-filler {
+  width: var(--draw-slot-width);
+  height: var(--draw-slot-height);
+  visibility: hidden;
+}
+
+.pos-slot {
+  width: var(--draw-slot-width);
+  height: var(--draw-slot-height);
+  border-radius: 7px;
+  border: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: border-color 0.3s;
+  background: rgba(20, 18, 40, 0.6);
+}
+
+.pos-slot.active-slot {
+  border-color: var(--purple);
+  box-shadow: 0 0 16px rgba(139, 124, 248, 0.25);
+  animation: pulse-slot 1.8s ease-in-out infinite;
+}
+
+.pos-slot.dealt {
+  border-style: solid;
+  border-color: var(--border2);
+}
+
+.pos-slot-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+  text-transform: uppercase;
+  font-family: "Cinzel", serif;
+  text-align: center;
+  padding: 2px 4px;
+  position: absolute;
+  bottom: 4px;
+}
+
+.pos-slot-num {
+  font-family: "Cinzel", serif;
+  font-size: 0.7rem;
+  color: var(--dim);
+}
+
+@keyframes pulse-slot {
+  0%,
+  100% {
+    box-shadow: 0 0 12px rgba(139, 124, 248, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 24px rgba(139, 124, 248, 0.45);
+  }
+}
+
+.mini-card {
+  width: var(--draw-mini-width);
+  height: var(--draw-mini-height);
+  border-radius: 5px;
+  border: 1px solid var(--border2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: var(--card-bg);
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: transform 0.15s;
+  position: relative;
+  overflow: hidden;
+  color: inherit;
+}
+
+.mini-card:hover {
+  transform: scale(1.04);
+}
+
+.mini-card.reversed {
+  transform: rotate(180deg);
+}
+
+.mini-card.reversed:hover {
+  transform: rotate(180deg) scale(1.04);
+}
+
+.mini-card-name {
+  font-size: 0.48rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  padding: 0 2px;
+}
+
+@media (max-width: 640px) {
+  .positions-row {
+    --draw-slot-width: 70px;
+    --draw-slot-height: 108px;
+    --draw-mini-width: 62px;
+    --draw-mini-height: 98px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    align-items: flex-start;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .three-card-row,
+  .simple-spread-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 100%;
+    width: 100%;
+    min-width: 300px;
+  }
+
+  .simple-spread-row-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-width: 360px;
+  }
+
+  .simple-spread-row-7 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    min-width: 520px;
+  }
+
+  .decision-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .decision-center {
+    grid-column: 1 / -1;
+  }
+
+  .relationship-bottom-row {
+    flex-direction: column;
+  }
+
+  .celtic-layout {
+    grid-template-columns: repeat(4, var(--draw-slot-width));
+    min-width: max-content;
+  }
+
+  .horseshoe-layout {
+    grid-template-columns: repeat(7, var(--draw-slot-width));
+    min-width: max-content;
+  }
+
+  .year-wheel-layout {
+    grid-template-columns: repeat(5, var(--draw-slot-width));
+    min-width: max-content;
+  }
+
+  .relationship-layout {
+    grid-template-columns: repeat(3, var(--draw-slot-width));
+    min-width: max-content;
+  }
+}
